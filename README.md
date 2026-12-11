@@ -1,5 +1,10 @@
 # Nexonic TV Server
 
+<p align="center">
+  <a href="https://github.com/nexonic-technologies"><img src="https://img.shields.io/github/followers/nexonic-technologies?label=Follow%20Nexonic&style=social" alt="Follow Nexonic Technologies on GitHub"></a>
+  <a href="https://github.com/nexonic-technologies/nexonic-tv-server"><img src="https://img.shields.io/github/stars/nexonic-technologies/nexonic-tv-server?style=social" alt="Star Nexonic TV Server on GitHub"></a>
+</p>
+
 **Website: <https://nexonictechnologies.com/project/nts/>** · *Formerly named Nexonic IPTV v2.*
 
 **A self-hosted IPTV player and Xtream Codes server for free, legal TV channels. Runs on your own computer, verifies every stream, and lets you watch on a Smart TV.**
@@ -139,3 +144,7 @@ Issues and pull requests are welcome. To suggest a channel, open it on [Nexonic 
 ## License
 
 [MIT](LICENSE). Channel names and logos belong to their owners.
+
+---
+
+<p align="center"><sub>Made by <a href="https://nexonictechnologies.com">Nexonic Technologies</a> · <a href="https://github.com/nexonic-technologies"><b>Follow us on GitHub</b></a> for new releases · <a href="https://github.com/nexonic-technologies/nexonic-tv-server">⭐ Star Nexonic TV Server</a> if it helps you</sub></p>
