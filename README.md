@@ -33,7 +33,8 @@ Nexonic TV Server is the desktop and Smart TV companion to [Nexonic IPTV](https:
 - **Network TV tuner for media servers** (optional): set `NEXONIC_TUNER=1` and home media servers on your network can
   add Nexonic TV Server as a live TV tuner (address `http://<this computer>:8000`), with numbered channels and the guide
   at `/guide.xml`. Use `/lineup.json?favourites=1` for a favourites-only line-up.
-- **TV series channels, favourites and watch history**, all stored locally. Your favourites also appear as a
+- **Four languages:** English, Arabic, Urdu and Spanish, with right-to-left layout. Pick one at the top of the page.
+- **TV series channels, favourites and watch history**, all stored locally. Your favourites sit under the player and appear as a
   **Favourites** group in Smart TV apps, so the remote goes straight to your saved channels.
 - **Offline library**: play video files you put in `local-data/offline_media/`.
 - **Bring your own playlists**: add any M3U URL or upload a file from the Sources page.
@@ -78,6 +79,22 @@ Open **http://localhost:8000**. Your database, playlists and logs are kept in th
 survive restarts and updates (`git pull && docker compose up -d --build`). To watch on a Smart TV, copy
 `.env.example` to `.env` and set `NEXONIC_BIND=0.0.0.0` and `NEXONIC_LAN_IP` to this computer's address. The image
 builds on Intel and ARM machines (including most NAS boxes) and includes `ffprobe` for stream checks.
+
+For a machine that is always on, use the hardened setup. It runs without root, on a read-only system, with memory and
+CPU limits, and keeps the same data:
+
+```bash
+docker compose -f docker-compose.prod.yml up -d
+```
+
+| Docker setting (in `.env`) | Default | Purpose |
+| --- | --- | --- |
+| `NEXONIC_BIND` | `127.0.0.1` | `0.0.0.0` lets devices on your home network connect |
+| `NEXONIC_PUBLIC_PORT` | `8000` | Port on this computer (inside the container it is always 8000) |
+| `NEXONIC_LAN_IP` | empty | This computer's address, shown to Smart TV apps |
+| `NEXONIC_MEMORY`, `NEXONIC_CPUS` | `1g`, `2` | Limits in the hardened setup |
+
+The only volume is `nexonic-data`, mounted at `/app/local-data`.
 
 To confirm everything works on your network (channel import, live stream checks, Smart TV login and playback relay), run this while the server is running:
 
@@ -133,9 +150,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 Planned work that contributors can pick up. Each item becomes an issue with details; comment there to take it on.
 
-- [ ] Docker image for one-command setup on a home server or NAS
-- [ ] Favourites list in the web player that also appears in Xtream Codes apps
-- [ ] Translations of the web interface (Arabic, Urdu and Spanish first)
+- [x] Docker image for one-command setup on a home server or NAS
+- [x] Favourites list in the web player that also appears in Xtream Codes apps
+- [x] Translations of the web interface (Arabic, Urdu and Spanish)
+- [ ] More languages, and the setup pages (Settings, Sources, Channel Health) in every language. Texts are in `frontend/src/locales/`
 
 ## Contributing
 

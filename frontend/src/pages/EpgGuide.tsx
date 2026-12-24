@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Channel } from '../types';
+import { t } from '../i18n';
 import { fetchChannels } from '../services/api';
 import { Calendar, Upload, RefreshCw, Clock, Tv } from 'lucide-react';
 
@@ -70,17 +71,17 @@ export const EpgGuide: React.FC<EpgGuideProps> = ({ onSelectChannel }) => {
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             <Calendar className="w-6 h-6 text-nx-accent" />
-            <span>Electronic Program Guide (EPG)</span>
+            <span>{t('Electronic Program Guide (EPG)')}</span>
           </h1>
           <p className="text-xs text-nx-muted">
-            Live TV timeline, schedule guide, and XMLTV program listings
+            {t('Live TV timeline, schedule guide, and XMLTV program listings')}
           </p>
         </div>
 
         {/* Upload XMLTV File */}
         <label className="px-3.5 py-1.5 rounded-xl bg-nx-surface hover:bg-nx-card border border-nx-border hover:border-nx-accent text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors">
           <Upload className="w-4 h-4 text-nx-accent" />
-          <span>Upload XMLTV File</span>
+          <span>{t('Upload XMLTV File')}</span>
           <input
             type="file"
             accept=".xml,.xmltv,.gz"
@@ -94,7 +95,7 @@ export const EpgGuide: React.FC<EpgGuideProps> = ({ onSelectChannel }) => {
       {/* XMLTV URL Import Bar */}
       <form onSubmit={handleImportUrl} className="p-4 rounded-2xl bg-nx-surface border border-nx-border flex flex-wrap items-center gap-3">
         <Clock className="w-4 h-4 text-nx-primary" />
-        <span className="text-xs font-semibold text-white">Import Remote XMLTV URL:</span>
+        <span className="text-xs font-semibold text-white">{t('Import Remote XMLTV URL:')}</span>
         <input
           type="url"
           value={epgUrl}
@@ -122,9 +123,9 @@ export const EpgGuide: React.FC<EpgGuideProps> = ({ onSelectChannel }) => {
         <div className="p-4 border-b border-nx-border/80 flex items-center justify-between">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <Tv className="w-4 h-4 text-nx-primary" />
-            <span>Channel Program Schedules</span>
+            <span>{t('Channel Program Schedules')}</span>
           </h3>
-          <span className="text-xs text-nx-muted">Now Playing</span>
+          <span className="text-xs text-nx-muted">{t('Now Playing')}</span>
         </div>
 
         <div className="divide-y divide-nx-border/60">
@@ -150,9 +151,9 @@ export const EpgGuide: React.FC<EpgGuideProps> = ({ onSelectChannel }) => {
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="font-bold text-emerald-400 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Live Broadcast</span>
+                      <span>{t('Live Broadcast')}</span>
                     </span>
-                    <span className="text-[11px] text-nx-muted">Continuous 24/7</span>
+                    <span className="text-[11px] text-nx-muted">{t('Continuous 24/7')}</span>
                   </div>
                   <p className="text-white text-xs font-medium truncate">
                     {channel.description || `${channel.name} — Regular programming schedule`}
@@ -160,8 +161,8 @@ export const EpgGuide: React.FC<EpgGuideProps> = ({ onSelectChannel }) => {
                 </div>
 
                 <div className="w-48 p-2.5 rounded-xl bg-nx-bg/60 border border-nx-border/40 text-xs hidden lg:block">
-                  <span className="text-[10px] text-nx-muted uppercase block mb-1">Next Up</span>
-                  <p className="text-nx-muted text-xs truncate">Scheduled broadcast</p>
+                  <span className="text-[10px] text-nx-muted uppercase block mb-1">{t('Next Up')}</span>
+                  <p className="text-nx-muted text-xs truncate">{t('Scheduled broadcast')}</p>
                 </div>
               </div>
             </div>

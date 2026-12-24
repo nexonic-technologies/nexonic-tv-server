@@ -176,7 +176,7 @@ export const SatelliteChannels: React.FC<SatelliteChannelsProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Search */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-nx-muted" />
+            <Search className="w-3.5 h-3.5 absolute start-3 top-2.5 text-nx-muted" />
             <input
               type="text"
               placeholder="Search satellite channels..."
@@ -185,7 +185,7 @@ export const SatelliteChannels: React.FC<SatelliteChannelsProps> = ({
                 setSearchTerm(e.target.value);
                 setPage(1);
               }}
-              className="pl-8 pr-3 py-1.5 rounded-xl bg-nx-bg border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-sky-500 w-48 sm:w-64"
+              className="ps-8 pe-3 py-1.5 rounded-xl bg-nx-bg border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-sky-500 w-48 sm:w-64"
             />
           </div>
 
@@ -227,7 +227,7 @@ export const SatelliteChannels: React.FC<SatelliteChannelsProps> = ({
           </div>
 
           {/* Sort Selector */}
-          <div className="flex items-center gap-1 pl-2 border-l border-nx-border/60">
+          <div className="flex items-center gap-1 ps-2 border-s border-nx-border/60">
             <ArrowUpDown className="w-3.5 h-3.5 text-sky-400" />
             <select
               value={sortBy}
@@ -255,7 +255,7 @@ export const SatelliteChannels: React.FC<SatelliteChannelsProps> = ({
             <Zap className={`w-3.5 h-3.5 ${isPinging ? 'animate-pulse text-amber-400' : 'text-sky-400'}`} />
             <span>{isPinging ? 'Pinging...' : 'Ping & Audit Streams'}</span>
           </button>
-          <div className="text-xs text-nx-muted font-medium ml-1">
+          <div className="text-xs text-nx-muted font-medium ms-1">
             Showing <span className="text-white font-bold">{channels.length}</span> of <span className="text-white font-bold">{totalCount}</span> channels
           </div>
         </div>

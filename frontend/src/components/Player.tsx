@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import { Channel, NowNextProgram } from '../types';
+import { t } from '../i18n';
 import { fetchNowNext, toggleFavorite, recordHistory } from '../services/api';
 import {
   Play,
@@ -169,9 +170,9 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               } else {
                 hls.destroy();
                 if (channel.status === 'REGION RESTRICTED' || channel.access_restriction === 'REGION RESTRICTED') {
-                  setErrorMsg(`Geographic Restriction: This stream is restricted by the broadcaster to viewers within ${channel.country || 'their home territory'}. Nexonic TV Server strictly honors regional broadcast rights and does not bypass geo-restrictions.`);
+                  setErrorMsg(t('This stream can only be watched in {place}.', { place: channel.country || t('the broadcaster\'s home country') }));
                 } else {
-                  setErrorMsg('Playback failed: Upstream broadcast server is offline or unreachable.');
+                  setErrorMsg(t('Playback failed: the broadcaster\'s server is offline or can\'t be reached.'));
                 }
               }
               break;
@@ -180,7 +181,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               break;
             default:
               hls.destroy();
-              setErrorMsg(`Playback error: ${data.details || 'Stream discontinued by provider'}`);
+              setErrorMsg(t('Playback error: {e}', { e: data.details || '' }));
               break;
           }
         }
@@ -193,7 +194,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
         setIsPlaying(true);
       });
     } else {
-      setErrorMsg('HLS playback is not supported in this browser.');
+      setErrorMsg(t('HLS playback is not supported in this browser.'));
     }
 
     return () => {
@@ -258,9 +259,9 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
     return (
       <div className="w-full aspect-video bg-nx-surface rounded-2xl flex flex-col items-center justify-center border border-nx-border p-6 text-center">
         <Tv className="w-16 h-16 text-nx-muted mb-4 opacity-40 animate-pulse" />
-        <h3 className="text-xl font-bold text-white mb-2">Nexonic TV Server Player</h3>
+        <h3 className="text-xl font-bold text-white mb-2">{t('Nexonic TV Server Player')}</h3>
         <p className="text-nx-muted text-sm max-w-sm">
-          Select any channel from the list, country explorer, or search to start streaming live TV.
+          {t('Select any channel from the list, country explorer, or search to start streaming live TV.')}
         </p>
       </div>
     );
@@ -269,6 +270,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
   return (
     <div
       ref={containerRef}
+      dir="ltr"
       className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-nx-border shadow-2xl group select-none"
       onMouseMove={() => {
         setShowControls(true);
@@ -316,7 +318,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               <span>{channel.country}</span>
               <span>•</span>
               <span>{channel.category}</span>
-              {useProxy && <span className="text-emerald-400 font-semibold">• Local Proxy Enabled</span>}
+              {useProxy && <span className="text-emerald-400 font-semibold">• {t('Local Proxy Enabled')}</span>}
             </p>
           </div>
         </div>
@@ -327,10 +329,10 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
             <button
               onClick={() => setActiveUrlIndex((activeUrlIndex + 1) % streamList.length)}
               className="px-2.5 py-1 text-xs rounded-lg bg-nx-surface/80 border border-nx-border hover:border-nx-primary text-white flex items-center gap-1.5 transition-colors"
-              title="Switch to backup stream"
+              title={t('Switch to backup stream')}
             >
               <Radio className="w-3.5 h-3.5 text-nx-primary" />
-              <span>Stream #{activeUrlIndex + 1}/{streamList.length}</span>
+              <span>{t('Stream #{i}/{n}', { i: activeUrlIndex + 1, n: streamList.length })}</span>
             </button>
           )}
 
@@ -341,7 +343,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
                 ? 'bg-rose-500/20 border-rose-500/40 text-rose-400'
                 : 'bg-black/40 border-white/10 text-white hover:text-rose-400'
             }`}
-            title="Favorite channel"
+            title={t('Favorite channel')}
           >
             <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500' : ''}`} />
           </button>
@@ -352,7 +354,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
       {errorMsg && (
         <div className="absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
           <Shield className="w-12 h-12 text-rose-500 mb-3" />
-          <h4 className="text-lg font-bold text-white mb-1">Playback Limitation</h4>
+          <h4 className="text-lg font-bold text-white mb-1">{t('Playback Limitation')}</h4>
           <p className="text-sm text-nx-muted max-w-md mb-6">{errorMsg}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {onNextWorkingChannel && (
@@ -364,7 +366,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
                 className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all"
               >
                 <Play className="w-4 h-4 fill-white" />
-                <span>Play Next Working Channel</span>
+                <span>{t('Play Next Working Channel')}</span>
               </button>
             )}
             <button
@@ -375,7 +377,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               className="px-4 py-2 rounded-xl bg-nx-primary hover:bg-nx-primary-hover text-white text-sm font-semibold flex items-center gap-2 shadow-glow-blue transition-all"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>{useProxy ? 'Switch to Direct Stream (No Proxy)' : 'Switch to Stream Relay Proxy'}</span>
+              <span>{useProxy ? t('Switch to Direct Stream (No Proxy)') : t('Switch to Stream Relay Proxy')}</span>
             </button>
             <button
               onClick={() => {
@@ -390,7 +392,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               className="px-4 py-2 rounded-xl bg-nx-surface border border-nx-border hover:border-white text-white text-sm font-medium flex items-center gap-2 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Retry Stream</span>
+              <span>{t('Retry Stream')}</span>
             </button>
             {streamList.length > 1 && (
               <button
@@ -402,7 +404,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
                 className="px-4 py-2 rounded-xl bg-nx-surface border border-nx-border hover:border-white text-white text-sm font-medium flex items-center gap-2 transition-colors"
               >
                 <Layers className="w-4 h-4" />
-                <span>Try Fallback Stream #{((activeUrlIndex + 1) % streamList.length) + 1}</span>
+                <span>{t('Try Fallback Stream #{i}', { i: ((activeUrlIndex + 1) % streamList.length) + 1 })}</span>
               </button>
             )}
           </div>
@@ -420,7 +422,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
           <div className="text-xs text-white/90 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="font-semibold text-white">LIVE: {epgData.current.title}</span>
+              <span className="font-semibold text-white">{t('LIVE')}: {epgData.current.title}</span>
               {epgData.current.description && (
                 <span className="text-nx-muted truncate max-w-md hidden md:inline">
                   — {epgData.current.description}
@@ -428,7 +430,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
               )}
             </div>
             {epgData.next && (
-              <span className="text-nx-muted hidden lg:inline">Next: {epgData.next.title}</span>
+              <span className="text-nx-muted hidden lg:inline">{t('Next: {title}', { title: epgData.next.title })}</span>
             )}
           </div>
         )}
@@ -438,7 +440,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
             <button
               onClick={handlePlayPause}
               className="p-2 rounded-xl bg-nx-primary hover:bg-nx-primary-hover text-white transition-colors"
-              title={isPlaying ? 'Pause' : 'Play'}
+              title={isPlaying ? t('Pause') : t('Play')}
             >
               {isPlaying ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white" />}
             </button>
@@ -460,7 +462,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
             </div>
 
             <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-600/80 text-white tracking-widest uppercase">
-              LIVE
+              {t('LIVE')}
             </span>
           </div>
 
@@ -476,7 +478,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
                 }}
                 className="bg-nx-surface/90 border border-nx-border text-xs rounded-lg px-2 py-1 text-white focus:outline-none focus:border-nx-primary cursor-pointer"
               >
-                <option value={-1}>Auto Quality</option>
+                <option value={-1}>{t('Auto Quality')}</option>
                 {availableLevels.map((lvl, i) => (
                   <option key={i} value={i}>
                     {lvl}
@@ -489,7 +491,7 @@ export const Player: React.FC<PlayerProps> = ({ channel, onClose, onNextWorkingC
             <button
               onClick={toggleFullscreen}
               className="p-2 text-white hover:text-nx-primary transition-colors"
-              title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+              title={isFullscreen ? t('Exit Fullscreen') : t('Fullscreen')}
             >
               {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
             </button>

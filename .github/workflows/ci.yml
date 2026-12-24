@@ -54,6 +54,28 @@ jobs:
           docker compose exec -T nexonic-tv-server test -s /app/local-data/database/nexonic_iptv.db
           test "$(docker compose logs | grep -c 'Smart TV login created')" = "0"
           curl -fsS http://127.0.0.1:8000/api/health
+      - name: Hardened setup starts on the same data, without root and with a read-only system
+        run: |
+          docker compose down
+          docker compose -f docker-compose.prod.yml up -d --wait --wait-timeout 180
+          curl -fsS http://127.0.0.1:8000/api/health
+          test "$(docker compose -f docker-compose.prod.yml exec -T nexonic-tv-server id -u)" != "0"
+          ! docker compose -f docker-compose.prod.yml exec -T nexonic-tv-server touch /app/x 2>/dev/null
+          docker compose -f docker-compose.prod.yml exec -T nexonic-tv-server test -s /app/local-data/database/nexonic_iptv.db
+      - name: Image stays under 500 MB compressed
+        run: |
+          size=$(docker save nexonic-tv-server | gzip -1 | wc -c)
+          echo "Compressed image: $((size / 1000000)) MB"
+          test "$size" -lt 500000000
       - name: Logs
         if: always()
         run: docker compose logs --no-color | tail -100
+
+  docker-arm:  # Raspberry Pi and ARM NAS boxes
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - run: curl -fsS http://127.0.0.1:8000/api/health

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Tv, Activity, Sparkles } from 'lucide-react';
 import { ConnectInfo } from '../types';
+import { LANGUAGES, Lang, setLanguage, t, useLanguage } from '../i18n';
 
 interface NavbarProps {
   searchQuery: string;
@@ -15,6 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenConnectTv,
   workingCount
 }) => {
+  const language = useLanguage();
   return (
     <header className="h-16 border-b border-nx-border bg-nx-surface/90 backdrop-blur-md sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between gap-4">
       {/* Brand Identity */}
@@ -49,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </div>
           <p className="text-[10px] text-nx-muted hidden sm:block tracking-wider font-medium uppercase">
-            Worldwide Live TV & Series
+            {t('Worldwide Live TV & Series')}
           </p>
         </div>
       </div>
@@ -57,18 +59,19 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Global Instant Search */}
       <div className="flex-1 max-w-xl mx-2">
         <div className="relative">
-          <Search className="w-4 h-4 text-nx-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-nx-muted absolute start-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
-            placeholder="Search channels, countries, languages, categories..."
-            className="w-full pl-10 pr-4 py-2 bg-nx-bg border border-nx-border rounded-xl text-sm text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary focus:ring-1 focus:ring-nx-primary transition-all"
+            placeholder={t('Search channels, countries, languages, categories...')}
+            className="w-full ps-10 pe-4 py-2 bg-nx-bg border border-nx-border rounded-xl text-sm text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary focus:ring-1 focus:ring-nx-primary transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => onSearchChange('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-nx-muted hover:text-white"
+              aria-label={t('Clear search')}
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-nx-muted hover:text-white"
             >
               ✕
             </button>
@@ -78,14 +81,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Right Action Buttons */}
       <div className="flex items-center gap-2.5">
+        <select
+          value={language}
+          onChange={e => void setLanguage(e.target.value as Lang)}
+          aria-label={t('Language')}
+          title={t('Language')}
+          className="px-2 py-1.5 rounded-xl bg-nx-bg border border-nx-border text-xs text-white focus:outline-none focus:border-nx-primary cursor-pointer"
+        >
+          {LANGUAGES.map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+        </select>
+
         {/* Smart TV Connect Button */}
         <button
           onClick={onOpenConnectTv}
           className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-nx-primary/20 to-nx-accent/20 border border-nx-primary/40 hover:border-nx-primary text-white text-xs font-semibold shadow-glow-blue transition-all"
-          title="Connect Smart TV via Xtream Codes"
+          title={t('Connect Smart TV via Xtream Codes')}
         >
           <Tv className="w-4 h-4 text-nx-primary animate-pulse" />
-          <span className="hidden sm:inline">Connect Smart TV</span>
+          <span className="hidden sm:inline">{t('Connect Smart TV')}</span>
         </button>
       </div>
     </header>

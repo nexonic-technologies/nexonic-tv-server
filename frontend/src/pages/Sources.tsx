@@ -161,7 +161,7 @@ export const Sources: React.FC<SourcesProps> = () => {
       {/* Sources List Table */}
       <div className="rounded-2xl border border-nx-border bg-nx-surface overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-start text-xs">
             <thead className="bg-nx-bg border-b border-nx-border text-nx-muted uppercase font-semibold">
               <tr>
                 <th className="py-3 px-4">Source Name</th>
@@ -170,7 +170,7 @@ export const Sources: React.FC<SourcesProps> = () => {
                 <th className="py-3 px-4">Active Verified</th>
                 <th className="py-3 px-4">Last Status</th>
                 <th className="py-3 px-4">Last Refresh</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+                <th className="py-3 px-4 text-end">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-nx-border/60">
@@ -215,7 +215,7 @@ export const Sources: React.FC<SourcesProps> = () => {
                   <td className="py-3.5 px-4 text-nx-muted">
                     {src.last_refreshed_at ? new Date(src.last_refreshed_at).toLocaleString() : 'Never'}
                   </td>
-                  <td className="py-3.5 px-4 text-right">
+                  <td className="py-3.5 px-4 text-end">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleRefresh(src.id)}

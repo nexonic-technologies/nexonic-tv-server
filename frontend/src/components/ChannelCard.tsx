@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Channel } from '../types';
+import { t } from '../i18n';
 import { VerificationBadge } from './VerificationBadge';
 import { toggleFavorite, testChannel } from '../services/api';
 import { Play, Heart, RefreshCw, Radio } from 'lucide-react';
@@ -20,6 +21,9 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({
   const [isFav, setIsFav] = useState(Boolean(channel.is_favorite));
   const [isTesting, setIsTesting] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  // The heart can also change elsewhere (in the player, or after a refresh of the list).
+  useEffect(() => setIsFav(Boolean(channel.is_favorite)), [channel.is_favorite]);
 
   const handleFavorite = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -88,10 +92,11 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-1 mb-1">
             <h4
-              className={`text-sm font-semibold truncate ${
+              className={`text-sm font-semibold truncate rtl:text-right ${
                 isActive ? 'text-nx-primary font-bold' : 'text-white group-hover:text-nx-primary'
               } transition-colors`}
               title={channel.name}
+              dir="auto"
             >
               {channel.name}
             </h4>
@@ -99,9 +104,9 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({
           </div>
 
           <div className="flex items-center gap-2 mb-2 text-xs text-nx-muted">
-            <span className="truncate max-w-[90px]">{channel.category}</span>
+            <span className="truncate max-w-[90px]" dir="auto">{channel.category}</span>
             <span>•</span>
-            <span className="truncate">{channel.country}</span>
+            <span className="truncate" dir="auto">{channel.country}</span>
           </div>
 
           {/* Status Badge & Actions */}
@@ -119,7 +124,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({
               <button
                 onClick={handleQuickTest}
                 disabled={isTesting}
-                title="Retest this stream now"
+                title={t('Retest this stream now')}
                 className="p-1 rounded-lg text-nx-muted hover:text-white hover:bg-nx-border/60 transition-colors disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isTesting ? 'animate-spin text-nx-primary' : ''}`} />
@@ -128,7 +133,7 @@ export const ChannelCard: React.FC<ChannelCardProps> = ({
               {/* Favorite Button */}
               <button
                 onClick={handleFavorite}
-                title="Favorite channel"
+                title={t('Favorite channel')}
                 className={`p-1 rounded-lg transition-colors ${
                   isFav ? 'text-rose-500' : 'text-nx-muted hover:text-rose-400'
                 }`}

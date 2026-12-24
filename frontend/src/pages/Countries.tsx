@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CountryStat } from '../types';
+import { t } from '../i18n';
 import { fetchCountryStats } from '../services/api';
 import { Search, Globe2, CheckCircle2, ArrowUpDown } from 'lucide-react';
 
@@ -41,23 +42,23 @@ export const Countries: React.FC<CountriesProps> = ({ onSelectCountry }) => {
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             <Globe2 className="w-6 h-6 text-indigo-400" />
-            <span>Country Explorer</span>
+            <span>{t('Country Explorer')}</span>
           </h1>
           <p className="text-xs text-nx-muted">
-            Explore live television channels across {countries.length} worldwide countries
+            {t('Explore live television channels across {n} worldwide countries', { n: countries.length })}
           </p>
         </div>
 
         {/* Search & Sort Controls */}
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-nx-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-nx-muted absolute start-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search countries..."
-              className="pl-9 pr-3 py-1.5 rounded-xl bg-nx-surface border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary"
+              placeholder={t('Search countries...')}
+              className="ps-9 pe-3 py-1.5 rounded-xl bg-nx-surface border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary"
             />
           </div>
 
@@ -68,16 +69,16 @@ export const Countries: React.FC<CountriesProps> = ({ onSelectCountry }) => {
               onChange={e => setSortBy(e.target.value as any)}
               className="bg-transparent text-white focus:outline-none cursor-pointer"
             >
-              <option value="total" className="bg-nx-surface">Most Channels</option>
-              <option value="working" className="bg-nx-surface">Most Working</option>
-              <option value="name" className="bg-nx-surface">Alphabetical</option>
+              <option value="total" className="bg-nx-surface">{t('Most Channels')}</option>
+              <option value="working" className="bg-nx-surface">{t('Most Working')}</option>
+              <option value="name" className="bg-nx-surface">{t('Alphabetical')}</option>
             </select>
           </div>
         </div>
       </div>
 
       {loading ? (
-        <div className="py-20 text-center text-nx-muted">Loading country catalog...</div>
+        <div className="py-20 text-center text-nx-muted">{t('Loading country catalog...')}</div>
       ) : error ? (
         <div className="py-20 text-center text-rose-400">Could not load countries: {error}</div>
       ) : (
@@ -104,11 +105,11 @@ export const Countries: React.FC<CountriesProps> = ({ onSelectCountry }) => {
 
               <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-nx-border/60">
                 <div className="p-2 rounded-xl bg-nx-bg/60 border border-nx-border/40">
-                  <span className="text-[10px] text-nx-muted block">Total Channels</span>
+                  <span className="text-[10px] text-nx-muted block">{t('Total Channels')}</span>
                   <strong className="text-white text-sm">{c.total}</strong>
                 </div>
                 <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                  <span className="text-[10px] text-emerald-400 block">Verified Working</span>
+                  <span className="text-[10px] text-emerald-400 block">{t('Verified Working')}</span>
                   <strong className="text-emerald-400 text-sm">{c.working}</strong>
                 </div>
               </div>

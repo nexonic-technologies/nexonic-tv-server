@@ -20,8 +20,10 @@ import { History } from './pages/History';
 import { ConnectTv } from './pages/ConnectTv';
 import { Settings } from './pages/Settings';
 import { fetchVerificationStats } from './services/api';
+import { useLanguage } from './i18n';
 
 export const App: React.FC = () => {
+  useLanguage(); // draws everything again in the new language
   const [currentTab, setCurrentTab] = useState<NavItem>('home');
   const [activeChannel, setActiveChannel] = useState<Channel | null>(null);
   const [searchQuery, setSearchQuery] = useState('');

@@ -70,6 +70,8 @@ async def get_live_streams(category_id: str | None = None) -> List[Dict[str, Any
     cat_map = {c["category_id"]: c["category_name"] for c in cats}
     name_to_id = {c["category_name"]: c["category_id"] for c in cats}
 
+    if category_id and category_id not in cat_map:
+        return []  # an old or unknown category is empty; it must not list every channel
     favourites = category_id == FAVOURITES_CATEGORY_ID
     filter_cat_name = None if favourites else (cat_map.get(category_id) if category_id else None)
 
