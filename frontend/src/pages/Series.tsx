@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Channel } from '../types';
+import { t } from '../i18n';
 import { fetchChannels } from '../services/api';
 import { ChannelCard } from '../components/ChannelCard';
 import { Player } from '../components/Player';
@@ -58,7 +59,7 @@ export const Series: React.FC<SeriesProps> = ({ onSelectChannel, activeChannel }
             <Film className="w-3.5 h-3.5" />
             <span>24/7 Linear Series Broadcasts ({totalCount.toLocaleString()} available)</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-white">TV Series & Marathons</h1>
+          <h1 className="text-2xl md:text-3xl font-extrabold text-white">{t('TV Series & Marathons')}</h1>
           <p className="text-xs text-nx-muted max-w-lg mt-1">
             Enjoy non-stop 24/7 linear television series channels, sitcom marathons, drama series, and classic television.
           </p>
@@ -68,13 +69,13 @@ export const Series: React.FC<SeriesProps> = ({ onSelectChannel, activeChannel }
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Quick Search */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-nx-muted" />
+            <Search className="w-3.5 h-3.5 absolute start-3 top-1/2 -translate-y-1/2 text-nx-muted" />
             <input
               type="text"
-              placeholder="Search series..."
+              placeholder={t('Search series...')}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 rounded-xl bg-nx-bg border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-indigo-500 w-40 md:w-52"
+              className="ps-8 pe-3 py-1.5 rounded-xl bg-nx-bg border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-indigo-500 w-40 md:w-52"
             />
           </div>
 
@@ -89,7 +90,7 @@ export const Series: React.FC<SeriesProps> = ({ onSelectChannel, activeChannel }
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Online Only</span>
+              <span>{t('Online Only')}</span>
             </button>
             <button
               onClick={() => setStatusFilter('OFFLINE')}
@@ -100,7 +101,7 @@ export const Series: React.FC<SeriesProps> = ({ onSelectChannel, activeChannel }
               }`}
             >
               <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
-              <span>Offline</span>
+              <span>{t('Offline')}</span>
             </button>
             <button
               onClick={() => setStatusFilter('ALL')}
@@ -136,13 +137,13 @@ export const Series: React.FC<SeriesProps> = ({ onSelectChannel, activeChannel }
 
       {/* Channels List */}
       {loading ? (
-        <div className="py-20 text-center text-nx-muted">Loading TV Series channels...</div>
+        <div className="py-20 text-center text-nx-muted">{t('Loading TV Series channels...')}</div>
       ) : seriesChannels.length === 0 ? (
         <div className="py-16 text-center text-nx-muted bg-nx-surface rounded-2xl border border-nx-border p-6">
           <Tv className="w-12 h-12 text-nx-muted mx-auto mb-3 opacity-40" />
-          <h4 className="text-base font-bold text-white mb-1">No series channels found in current filter</h4>
+          <h4 className="text-base font-bold text-white mb-1">{t('No series channels found in current filter')}</h4>
           <p className="text-xs max-w-sm mx-auto">
-            Try adjusting your search query or filter.
+            {t('Try adjusting your search query or filter.')}
           </p>
         </div>
       ) : (

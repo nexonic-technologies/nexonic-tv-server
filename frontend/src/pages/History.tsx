@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Channel } from '../types';
+import { t } from '../i18n';
 import { fetchHistory, clearHistory } from '../services/api';
 import { ChannelCard } from '../components/ChannelCard';
 import { Player } from '../components/Player';
@@ -29,7 +30,7 @@ export const History: React.FC<HistoryProps> = ({ onSelectChannel, activeChannel
   }, []);
 
   const handleClear = async () => {
-    if (confirm('Clear your entire local watch history?')) {
+    if (confirm(t('Clear your entire local watch history?'))) {
       await clearHistory();
       setHistoryChannels([]);
     }
@@ -41,11 +42,11 @@ export const History: React.FC<HistoryProps> = ({ onSelectChannel, activeChannel
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             <HistoryIcon className="w-6 h-6 text-nx-primary" />
-            <span>Recently Watched</span>
+            <span>{t('Recently Watched')}</span>
           </h1>
           <p className="text-xs text-nx-muted flex items-center gap-1.5 mt-0.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Stored 100% locally on your computer. Zero telemetry or external tracking.</span>
+            <span>{t('Stored 100% locally on your computer. Zero telemetry or external tracking.')}</span>
           </p>
         </div>
 
@@ -55,7 +56,7 @@ export const History: React.FC<HistoryProps> = ({ onSelectChannel, activeChannel
             className="px-3.5 py-1.5 rounded-xl bg-nx-surface hover:bg-rose-600 hover:text-white border border-nx-border text-nx-muted text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>Clear History</span>
+            <span>{t('Clear History')}</span>
           </button>
         )}
       </div>
@@ -67,13 +68,13 @@ export const History: React.FC<HistoryProps> = ({ onSelectChannel, activeChannel
       )}
 
       {loading ? (
-        <div className="py-20 text-center text-nx-muted">Loading watch history...</div>
+        <div className="py-20 text-center text-nx-muted">{t('Loading watch history...')}</div>
       ) : historyChannels.length === 0 ? (
         <div className="py-16 text-center text-nx-muted bg-nx-surface rounded-2xl border border-nx-border p-6">
           <HistoryIcon className="w-12 h-12 text-nx-muted mx-auto mb-3 opacity-40" />
-          <h4 className="text-base font-bold text-white mb-1">No watch history yet</h4>
+          <h4 className="text-base font-bold text-white mb-1">{t('No watch history yet')}</h4>
           <p className="text-xs max-w-sm mx-auto">
-            Channels you stream will automatically appear here for quick resume.
+            {t('Channels you stream will automatically appear here for quick resume.')}
           </p>
         </div>
       ) : (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChannelStatus } from '../types';
+import { t } from '../i18n';
 import { CheckCircle2, AlertTriangle, XCircle, ShieldAlert, HelpCircle, Clock } from 'lucide-react';
 
 interface VerificationBadgeProps {
@@ -90,7 +91,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border ${config.bg}`}
       >
         <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />
-        <span>{config.label}</span>
+        <span>{t(config.label)}</span>
       </span>
 
       {showDetails && (

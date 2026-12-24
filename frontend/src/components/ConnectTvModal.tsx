@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Tv, Copy, Check, X, Wifi, MonitorPlay, ExternalLink, HelpCircle } from 'lucide-react';
 import { fetchConnectInfo } from '../services/api';
 import { ConnectInfo } from '../types';
+import { t } from '../i18n';
 
 interface ConnectTvModalProps {
   isOpen: boolean;
@@ -31,7 +32,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
       <div className="w-full max-w-2xl bg-nx-surface border border-nx-border rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-nx-muted hover:text-white transition-colors"
+          className="absolute top-4 end-4 text-nx-muted hover:text-white transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -41,7 +42,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
             <Tv className="w-6 h-6 animate-pulse" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white">Connect Smart TV</h3>
+            <h3 className="text-xl font-bold text-white">{t('Connect Smart TV')}</h3>
             <p className="text-xs text-nx-muted">
               Stream Nexonic TV Server directly on your Smart TV via Xtream Codes API or M3U Plus URL
             </p>
@@ -55,7 +56,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
               {/* Server URL */}
               <div className="p-3 rounded-xl bg-nx-bg border border-nx-border">
                 <span className="text-[11px] font-semibold text-nx-muted uppercase tracking-wider block mb-1">
-                  Server URL (With Port)
+                  {t('Server URL (With Port)')}
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-mono text-white select-all truncate">{info.server_url}</span>
@@ -72,7 +73,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
               {/* Server Port */}
               <div className="p-3 rounded-xl bg-nx-bg border border-nx-border">
                 <span className="text-[11px] font-semibold text-nx-muted uppercase tracking-wider block mb-1">
-                  Server Port
+                  {t('Server Port')}
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-mono text-white select-all">{info.port}</span>
@@ -89,7 +90,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
               {/* Username */}
               <div className="p-3 rounded-xl bg-nx-bg border border-nx-border">
                 <span className="text-[11px] font-semibold text-nx-muted uppercase tracking-wider block mb-1">
-                  Username
+                  {t('Username')}
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-mono text-white select-all">{info.xtream_username}</span>
@@ -106,7 +107,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
               {/* Password */}
               <div className="p-3 rounded-xl bg-nx-bg border border-nx-border">
                 <span className="text-[11px] font-semibold text-nx-muted uppercase tracking-wider block mb-1">
-                  Password
+                  {t('Password')}
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-mono text-white select-all">{info.xtream_password}</span>
@@ -144,7 +145,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
                 <MonitorPlay className="w-4 h-4 text-nx-primary" />
                 <span>How to setup on LG webOS Smart TV:</span>
               </div>
-              <ol className="list-decimal list-inside space-y-1 text-nx-muted leading-relaxed pl-1">
+              <ol className="list-decimal list-inside space-y-1 text-nx-muted leading-relaxed ps-1">
                 <li>Make sure your Smart TV is connected to the same Wi-Fi / Local Network as this computer.</li>
                 <li>On your Smart TV, install <strong className="text-white">IPTV Smarters Pro</strong>, <strong className="text-white">IBO Player</strong>, <strong className="text-white">Bay TV</strong>, or <strong className="text-white">Nanomid</strong> from your TV's app store.</li>
                 <li>Select <strong className="text-white">"Add User"</strong> and choose <strong className="text-white">"Login with Xtream Codes API"</strong>.</li>
@@ -164,7 +165,7 @@ export const ConnectTvModal: React.FC<ConnectTvModalProps> = ({ isOpen, onClose 
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-nx-primary hover:bg-nx-primary-hover text-white text-sm font-semibold transition-colors"
           >
-            Close
+            {t('Close')}
           </button>
         </div>
       </div>

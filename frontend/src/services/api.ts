@@ -56,10 +56,15 @@ export async function fetchChannel(id: number): Promise<Channel> {
   return res.json();
 }
 
+/** Sent on `window` after a channel is added to or removed from the favourites. */
+export const FAVOURITES_CHANGED = 'nexonic:favourites';
+
 export async function toggleFavorite(channelId: number): Promise<{ channel_id: number; is_favorite: boolean }> {
   const res = await fetch(`${BASE_URL}/api/channels/${channelId}/favorite`, { method: 'POST' });
   if (!res.ok) throw new Error('Failed to toggle favorite');
-  return res.json();
+  const result = await res.json();
+  window.dispatchEvent(new Event(FAVOURITES_CHANGED));
+  return result;
 }
 
 export async function recordHistory(channelId: number): Promise<void> {

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Channel } from '../types';
+import { t } from '../i18n';
 import { fetchChannels } from '../services/api';
 import { ChannelCard } from '../components/ChannelCard';
 import { Player } from '../components/Player';
@@ -55,10 +56,10 @@ export const Favorites: React.FC<FavoritesProps> = ({
       <div>
         <h1 className="text-2xl font-bold text-white flex items-center gap-2">
           <Heart className="w-6 h-6 text-rose-500 fill-rose-500" />
-          <span>Favorite Channels</span>
+          <span>{t('Favorite Channels')}</span>
         </h1>
         <p className="text-xs text-nx-muted">
-          Your bookmarked worldwide channels for quick access
+          {t('Your bookmarked worldwide channels for quick access')}
         </p>
       </div>
 
@@ -69,13 +70,13 @@ export const Favorites: React.FC<FavoritesProps> = ({
       )}
 
       {loading ? (
-        <div className="py-20 text-center text-nx-muted">Loading favorites...</div>
+        <div className="py-20 text-center text-nx-muted">{t('Loading favorites...')}</div>
       ) : channels.length === 0 ? (
         <div className="py-16 text-center text-nx-muted bg-nx-surface rounded-2xl border border-nx-border p-6">
           <Heart className="w-12 h-12 text-rose-500/40 mx-auto mb-3" />
-          <h4 className="text-base font-bold text-white mb-1">No favorites saved yet</h4>
+          <h4 className="text-base font-bold text-white mb-1">{t('No favorites saved yet')}</h4>
           <p className="text-xs max-w-sm mx-auto">
-            Click the heart icon on any channel card while browsing to save it to your favorites.
+            {t('Click the heart icon on any channel card while browsing to save it to your favorites.')}
           </p>
         </div>
       ) : (

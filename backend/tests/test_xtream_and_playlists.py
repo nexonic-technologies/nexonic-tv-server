@@ -71,6 +71,22 @@ def test_xtream_login_and_favourites_bouquet():
         everything = client.get("/player_api.php", params={**login, "action": "get_live_streams"}).json()
         assert {s["name"] for s in everything} == {"Fav News", "Other Sport"}
 
+        unknown = client.get("/player_api.php", params={**login, "action": "get_live_streams", "category_id": "424242"}).json()
+        assert unknown == []
+
+
+def test_favourites_follow_the_heart_button():
+    with TestClient(app) as client:
+        login = _login(client)
+        _add_channels()
+        favs = lambda: [s["name"] for s in client.get("/player_api.php", params={
+            **login, "action": "get_live_streams", "category_id": FAVOURITES_CATEGORY_ID}).json()]
+        sport = next(c for c in client.get("/api/channels").json()["items"] if c["name"] == "Other Sport")
+        assert client.post(f"/api/channels/{sport['id']}/favorite").json()["is_favorite"] is True
+        assert favs() == ["Fav News", "Other Sport"]
+        client.post(f"/api/channels/{sport['id']}/favorite")
+        assert favs() == ["Fav News"]
+
 
 def test_m3u_playlist_needs_login():
     with TestClient(app) as client:

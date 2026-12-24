@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CategoryStat } from '../types';
+import { t } from '../i18n';
 import { fetchCategoryStats } from '../services/api';
 import {
   Grid,
@@ -86,22 +87,22 @@ export const Categories: React.FC<CategoriesProps> = ({ onSelectCategory }) => {
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             <ArrowDownAZ className="w-6 h-6 text-nx-primary" />
-            <span>Alphabetical Categories Explorer (A–Z)</span>
+            <span>{t('Alphabetical Categories Explorer (A–Z)')}</span>
           </h1>
           <p className="text-xs text-nx-muted">
-            All television categories sorted in alphabetical order for effortless discovery
+            {t('All television categories sorted in alphabetical order for effortless discovery')}
           </p>
         </div>
 
         {/* Category Search */}
         <div className="relative">
-          <Search className="w-4 h-4 text-nx-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-nx-muted absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Filter categories..."
-            className="pl-9 pr-3 py-1.5 rounded-xl bg-nx-surface border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary"
+            placeholder={t('Filter categories...')}
+            className="ps-9 pe-3 py-1.5 rounded-xl bg-nx-surface border border-nx-border text-xs text-white placeholder-nx-muted focus:outline-none focus:border-nx-primary"
           />
         </div>
       </div>
@@ -135,7 +136,7 @@ export const Categories: React.FC<CategoriesProps> = ({ onSelectCategory }) => {
 
       {/* Categories Grid */}
       {loading ? (
-        <div className="py-20 text-center text-nx-muted">Loading categories...</div>
+        <div className="py-20 text-center text-nx-muted">{t('Loading categories...')}</div>
       ) : error ? (
         <div className="py-20 text-center text-rose-400">Could not load categories: {error}</div>
       ) : filteredCategories.length === 0 ? (

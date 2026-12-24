@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import {
   Home,
   Tv,
@@ -56,10 +57,10 @@ const navItems: { id: NavItem; label: string; icon: React.ReactNode }[] = [
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange }) => {
   return (
-    <aside className="w-64 border-r border-nx-border bg-nx-surface/50 backdrop-blur-md flex flex-col justify-between p-4 flex-shrink-0 min-h-[calc(100vh-4rem)]">
+    <aside className="w-64 border-e border-nx-border bg-nx-surface/50 backdrop-blur-md flex flex-col justify-between p-4 flex-shrink-0 min-h-[calc(100vh-4rem)]">
       <nav className="space-y-1.5">
         <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-nx-muted mb-2">
-          Discover
+          {t('Discover')}
         </p>
         {navItems.map(item => {
           const isActive = currentTab === item.id;
@@ -74,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange }) => 
               }`}
             >
               <span className={isActive ? 'text-white' : 'text-nx-muted'}>{item.icon}</span>
-              <span>{item.label}</span>
+              <span>{t(item.label)}</span>
             </button>
           );
         })}
@@ -85,8 +86,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange }) => 
         <div className="p-3 rounded-xl bg-nx-bg border border-nx-border text-xs flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
           <div className="truncate">
-            <p className="font-semibold text-white truncate">100% Local Engine</p>
-            <p className="text-[11px] text-nx-muted truncate">Localhost • Private</p>
+            <p className="font-semibold text-white truncate">{t('100% Local Engine')}</p>
+            <p className="text-[11px] text-nx-muted truncate">{t('Localhost • Private')}</p>
           </div>
         </div>
       </div>
